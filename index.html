@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>猫有松果 | PineCat — 羊毛毡猫咪定制与报价</title>
+  <title>猫有松果 | PineCat — Commission Info 定制须知 </title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Elegant Serif & Clean Sans -->
@@ -16,13 +16,14 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF8F5',
-            linen: '#FFFFFF',
-            borderWarm: '#EAE5DE',
-            espresso: '#2C2926',
-            taupe: '#787067',
-            pinecone: '#A67C52',
-            pineconeLight: '#F3ECE4',
+            // 低饱和度深蓝紫色调与层次色
+            cream: '#12131A',         // 页面主背景：深暮蓝黑
+            linen: '#1A1C26',         // 卡片背景：略浅的靛灰黑
+            borderWarm: '#2C2F3E',    // 边框线：低饱和度蓝紫灰
+            espresso: '#EAE9F0',      // 主文字：柔和的冷雾白（带极微紫调）
+            taupe: '#B6B9CD',         // 次要文字：提亮后的浅雾灰紫，提升小字对比度
+            pinecone: '#AFA4D6',      // 主题点缀色：微调提亮的雾薰衣草紫
+            pineconeLight: '#252336', // 浅色标签/提示底色：深暮紫底
           },
           fontFamily: {
             serifZh: ['"Noto Serif SC"', '"Cormorant Garamond"', 'serif'],
@@ -36,17 +37,52 @@
   </script>
   
   <style>
-    /* Smooth scrolling and subtle felt texture feel */
+    /* Smooth scrolling and subtle dark felt texture feel */
     html {
       scroll-behavior: smooth;
-      background-color: #FAF8F5;
-      color: #2C2926;
+      background-color: #12131A;
+      color: #EAE9F0;
     }
     body {
-      background-color: #FAF8F5;
-      background-image: radial-gradient(rgba(166, 124, 82, 0.04) 1px, transparent 0);
+      background-color: #12131A;
+      background-image: radial-gradient(rgba(154, 143, 194, 0.07) 1px, transparent 0);
       background-size: 24px 24px;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Subtle breathing gradient aura layer */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 55% at 18% 18%, rgba(118, 106, 173, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 85% 82%, rgba(74, 88, 148, 0.15) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 55% 48%, rgba(175, 164, 214, 0.06) 0%, transparent 70%);
+      animation: breathingGlow 14s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    @keyframes breathingGlow {
+      0% {
+        opacity: 0.65;
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.06) translate3d(-1.5%, 1.2%, 0);
+      }
+      100% {
+        opacity: 0.72;
+        transform: scale(1.02) translate3d(1.5%, -1%, 0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before {
+        animation: none;
+      }
     }
     /* Fade transition for language switching */
     .lang-fade {
@@ -62,7 +98,7 @@
     }
   </style>
 </head>
-<body class="font-sansZh text-espresso min-h-screen flex flex-col selection:bg-pineconeLight selection:text-espresso">
+<body class="font-sansZh text-espresso min-h-screen flex flex-col selection:bg-pineconeLight selection:text-pinecone">
 
   <!-- Sticky Top Navigation Bar with Language Switcher -->
   <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-cream/85 border-b border-borderWarm/60">
@@ -98,7 +134,7 @@
     <section class="text-center mb-12 sm:mb-14">
       <!-- Artisan Badge / Avatar -->
       <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-linen border border-borderWarm shadow-sm overflow-hidden">
-        <img src="16f445efa3c8fcd1c2117c56a7d5558b.jpg" alt="猫有松果 头像" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/160x160/FAF8F5/A67C52?text=PineCat';" />
+        <img src="16f445efa3c8fcd1c2117c56a7d5558b.jpg" alt="猫有松果 头像" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/160x160/1A1C26/9A8FC2?text=PineCat';" />
       </div>
 
       <p data-i18n="eyebrow" class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-pinecone mb-3">
@@ -108,7 +144,7 @@
         猫有松果
       </h1>
       <div class="w-10 h-px bg-pinecone/45 mx-auto mb-4"></div>
-      <p data-i18n="subtitle" class="text-sm sm:text-base text-taupe font-light tracking-wide">
+      <p data-i18n="subtitle" class="text-sm sm:text-base text-taupe font-normal tracking-wide">
         羊毛毡猫咪定制说明与报价
       </p>
     </section>
@@ -136,7 +172,7 @@
             <h3 data-i18n="card1Title" class="font-serifZh text-lg font-medium text-espresso mb-2">
               胸像 · 相框款
             </h3>
-            <p data-i18n="card1Desc" class="text-sm text-taupe font-light leading-relaxed mb-5">
+            <p data-i18n="card1Desc" class="text-sm text-taupe font-normal leading-relaxed mb-5">
               含5寸方形实木相框（内径13cm），制作工期约 2-4 周。
             </p>
           </div>
@@ -157,7 +193,7 @@
             <h3 data-i18n="card2Title" class="font-serifZh text-lg font-medium text-espresso mb-2">
               全身 · 立体款
             </h3>
-            <p data-i18n="card2Desc" class="text-sm text-taupe font-light leading-relaxed mb-5">
+            <p data-i18n="card2Desc" class="text-sm text-taupe font-normal leading-relaxed mb-5">
               立体全身还原，制作工期约 6-9 周。
             </p>
           </div>
@@ -173,13 +209,13 @@
       <div class="mt-4 px-4 py-3 rounded-xl bg-pineconeLight/55 border border-pinecone/15 space-y-1.5">
         <div class="flex items-start gap-2.5">
           <span class="text-pinecone text-xs mt-1 leading-none">▷</span>
-          <p data-i18n="pricingNote" class="text-[13px] sm:text-sm text-espresso/85 leading-relaxed font-light">
+          <p data-i18n="pricingNote" class="text-[13px] sm:text-sm text-espresso/95 leading-relaxed font-normal">
             根据制作复杂程度定价，具体价格需提供猫咪的清晰正脸照片后确认。
           </p>
         </div>
         <div class="flex items-start gap-2.5">
           <span class="text-pinecone text-xs mt-1 leading-none">▷</span>
-          <p data-i18n="pricingDisclaimer" class="text-[13px] sm:text-sm text-taupe leading-relaxed font-light">
+          <p data-i18n="pricingDisclaimer" class="text-[13px] sm:text-sm text-taupe leading-relaxed font-normal">
             正式开放预定后价格可能会有调整，以最新价格为准。
           </p>
         </div>
@@ -202,7 +238,7 @@
               定金与排单
             </h3>
           </div>
-          <p data-i18n="term1Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-light pl-6">
+          <p data-i18n="term1Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-normal pl-6">
             定金为总金额的50%，下单时需支付总金额的10%作为排队费，开始制作前补齐剩余40%即可。制作开始后定金不予退还。相框款猫咪的制作工期约为2-4周，全身款工期约为6-9周。
           </p>
         </div>
@@ -215,7 +251,7 @@
               照片要求
             </h3>
           </div>
-          <p data-i18n="term2Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-light pl-6">
+          <p data-i18n="term2Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-normal pl-6">
             相框款需提供猫咪清晰正脸照作为制作主图（若无可使用AI进行还原），另需侧视图及俯视图，能提供更多其它角度照片更佳。全身款需提供清晰正脸照及多视角全身照。
           </p>
         </div>
@@ -228,7 +264,7 @@
               制作与修改
             </h3>
           </div>
-          <p data-i18n="term3Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-light pl-6">
+          <p data-i18n="term3Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-normal pl-6">
             如有特殊要求，须在制作前提出。制作中会按步骤确认眼珠、毛色等，经确认后不可再修改。成品完成后可支持小面积微调，不接受大面积修改。
           </p>
         </div>
@@ -241,7 +277,7 @@
               相框与发货
             </h3>
           </div>
-          <p data-i18n="term4Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-light pl-6">
+          <p data-i18n="term4Body" class="text-sm sm:text-[15px] text-taupe leading-relaxed font-normal pl-6">
             相框款会赠送5寸方形实木相框一个（内径13cm），快递发顺丰（中国内陆包邮），确认制作完成后支付尾款，安排打包发货。
           </p>
         </div>
@@ -255,7 +291,7 @@
         <h2 data-i18n="contactHeading" class="font-serifZh text-xl sm:text-2xl font-medium text-espresso mb-2">
           联系方式与预约
         </h2>
-        <p data-i18n="contactSub" class="text-sm text-taupe font-light">
+        <p data-i18n="contactSub" class="text-sm text-taupe font-normal">
           点击下方卡片即可一键复制账号，欢迎私信咨询排单。
         </p>
       </div>
@@ -278,7 +314,7 @@
               <p class="text-[15px] font-medium text-espresso">@pinecat_felt</p>
             </div>
           </div>
-          <span class="text-taupe/60 group-hover:text-pinecone transition-colors">
+          <span class="text-taupe group-hover:text-pinecone transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
@@ -299,7 +335,7 @@
               <p class="text-[15px] font-medium text-espresso">yangibot</p>
             </div>
           </div>
-          <span class="text-taupe/60 group-hover:text-pinecone transition-colors">
+          <span class="text-taupe group-hover:text-pinecone transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
@@ -321,7 +357,7 @@
               <p class="text-[15px] font-medium text-espresso">yangibot</p>
             </div>
           </div>
-          <span class="text-taupe/60 group-hover:text-pinecone transition-colors">
+          <span class="text-taupe group-hover:text-pinecone transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
@@ -344,7 +380,7 @@
               <p class="text-[15px] font-medium text-espresso">yangibot</p>
             </div>
           </div>
-          <span class="text-taupe/60 group-hover:text-pinecone transition-colors">
+          <span class="text-taupe group-hover:text-pinecone transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
@@ -360,7 +396,7 @@
   <!-- Minimalist Footer -->
   <footer class="w-full border-t border-borderWarm/60 py-8 mt-auto">
     <div class="max-w-2xl mx-auto px-5 text-center">
-      <p class="text-[13px] text-taupe/80 font-light tracking-wide">
+      <p class="text-[13px] text-taupe font-normal tracking-wide">
         © 2026 猫有松果 · Handcrafted Needle Felted Art
       </p>
     </div>
