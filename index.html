@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫有松果 | PineCat — 羊毛毡猫咪定制与报价</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Elegant Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            linen: '#FFFFFF',
+            borderWarm: '#EAE5DE',
+            espresso: '#2C2926',
+            taupe: '#787067',
+            pinecone: '#A67C52',
+            pineconeLight: '#F3ECE4',
+          },
+          fontFamily: {
+            serifZh: ['"Noto Serif SC"', '"Cormorant Garamond"', 'serif'],
+            serifEn: ['"Cormorant Garamond"', '"Noto Serif SC"', 'serif'],
+            sansZh: ['"Noto Sans SC"', '"Inter"', 'sans-serif'],
+            sansEn: ['"Inter"', '"Noto Sans SC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Smooth scrolling and subtle felt texture feel */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF8F5;
+      color: #2C2926;
+    }
+    body {
+      background-color: #FAF8F5;
+      background-image: radial-gradient(rgba(166, 124, 82, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Fade transition for language switching */
+    .lang-fade {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .lang-fade.switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    /* Toast animation */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="font-sansZh text-espresso min-h-screen flex flex-col selection:bg-pineconeLight selection:text-espresso">
+
+  <!-- Sticky Top Navigation Bar with Language Switcher -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-cream/85 border-b border-borderWarm/60">
+    <div class="max-w-2xl mx-auto px-5 h-16 flex items-center justify-between">
+      <!-- Subtle Mini Brand Mark -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <!-- Minimalist Cat Head SVG Icon -->
+        <svg class="w-5 h-5 text-pinecone transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+          <path d="M8 14v.5"/>
+          <path d="M16 14v.5"/>
+          <path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+        </svg>
+        <span id="navBrand" class="font-serifZh text-sm tracking-widest text-espresso">猫有松果</span>
+      </a>
+
+      <!-- Sleek Pill Language Switcher -->
+      <div class="inline-flex items-center p-1 rounded-full bg-linen border border-borderWarm shadow-sm" role="group" aria-label="Language Switcher">
+        <button id="btn-zh" onclick="setLanguage('zh')" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all duration-200 bg-espresso text-cream">
+          中文
+        </button>
+        <button id="btn-en" onclick="setLanguage('en')" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all duration-200 text-taupe hover:text-espresso">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container (Mobile-First, Centered Link-in-Bio Layout) -->
+  <main id="top" class="flex-1 w-full max-w-2xl mx-auto px-5 py-10 sm:py-14 lang-fade">
+
+    <!-- Hero Section -->
+    <section class="text-center mb-12 sm:mb-14">
+      <!-- Artisan Badge / Emblem -->
+      <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-linen border border-borderWarm shadow-sm flex items-center justify-center">
+        <svg class="w-8 h-8 text-pinecone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+          <path d="M8 14v.5"/>
+          <path d="M16 14v.5"/>
+          <path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+        </svg>
+      </div>
+
+      <p data-i18n="eyebrow" class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-pinecone mb-3">
+        HANDCRAFTED NEEDLE FELTED ART
+      </p>
+      <h1 data-i18n="brandTitle" class="font-serifZh text-3xl sm:text-4xl font-medium tracking-wider text-espresso mb-4">
+        猫有松果
+      </h1>
+      <div class="w-10 h-px bg-pinecone/45 mx-auto mb-4"></div>
+      <p data-i18n="subtitle" class="text-sm sm:text-base text-taupe font-light tracking-wide">
+        羊毛毡猫咪定制说明与报价
+      </p>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="mb-12 sm:mb-14">
+      <div class="flex items-center justify-between mb-6">
+        <h2 data-i18n="pricingHeading" class="font-serifZh text-xl sm:text-2xl font-medium text-espresso">
+          植毛款猫咪定制价格区间
+        </h2>
+        <span class="text-[11px] tracking-widest uppercase text-pinecone font-medium">RMB</span>
+      </div>
+
+      <!-- 2-Card Responsive Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        
+        <!-- Card 1: Bust - Framed Edition -->
+        <div class="bg-linen rounded-2xl border border-borderWarm p-6 shadow-sm hover:shadow-md hover:border-pinecone/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span data-i18n="card1Tag" class="inline-block text-[11px] tracking-wider uppercase px-2.5 py-1 rounded-full bg-pineconeLight text-pinecone font-medium">
+                约 13cm
+              </span>
+            </div>
+            <h3 data-i18n="card1Title" class="font-serifZh text-lg font-medium text-espresso mb-2">
+              胸像 · 相框款
+            </h3>
+            <p data-i18n="card1Desc" class="text-xs sm:text-sm text-taupe font-light leading-relaxed mb-5">
+              含5寸方形实木相框（内径13cm），制作工期约 2-4 周。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderWarm/70 flex items-baseline justify-between">
+            <span class="font-serifEn text-2xl sm:text-3xl font-medium text-espresso tracking-tight">2,500 – 3,500</span>
+            <span class="text-xs text-taupe tracking-wider">RMB</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Full Body - 3D Sculpture -->
+        <div class="bg-linen rounded-2xl border border-borderWarm p-6 shadow-sm hover:shadow-md hover:border-pinecone/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span data-i18n="card2Tag" class="inline-block text-[11px] tracking-wider uppercase px-2.5 py-1 rounded-full bg-pineconeLight text-pinecone font-medium">
+                约 25cm
+              </span>
+            </div>
+            <h3 data-i18n="card2Title" class="font-serifZh text-lg font-medium text-espresso mb-2">
+              全身 · 立体款
+            </h3>
+            <p data-i18n="card2Desc" class="text-xs sm:text-sm text-taupe font-light leading-relaxed mb-5">
+              立体全身还原，制作工期约 6-9 周。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderWarm/70 flex items-baseline justify-between">
+            <span class="font-serifEn text-2xl sm:text-3xl font-medium text-espresso tracking-tight">5,800 – 8,800</span>
+            <span class="text-xs text-taupe tracking-wider">RMB</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pricing Note -->
+      <div class="mt-4 px-4 py-3 rounded-xl bg-pineconeLight/55 border border-pinecone/15 space-y-1.5">
+        <div class="flex items-start gap-2.5">
+          <span class="text-pinecone text-xs mt-0.5 leading-none">▷</span>
+          <p data-i18n="pricingNote" class="text-xs sm:text-[13px] text-espresso/85 leading-relaxed font-light">
+            根据制作复杂程度定价，具体价格需提供猫咪的清晰正脸照片后确认。
+          </p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-pinecone text-xs mt-0.5 leading-none">▷</span>
+          <p data-i18n="pricingDisclaimer" class="text-xs sm:text-[13px] text-taupe leading-relaxed font-light">
+            正式开放预定后价格可能会有调整，以最新价格为准。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commission Guide / Terms Sections -->
+    <section class="mb-12 sm:mb-14">
+      <h2 data-i18n="guideHeading" class="font-serifZh text-xl sm:text-2xl font-medium text-espresso mb-6">
+        定制须知
+      </h2>
+
+      <div class="bg-linen rounded-2xl border border-borderWarm divide-y divide-borderWarm/70 shadow-sm overflow-hidden">
+        
+        <!-- 1. Deposit & Lead Time -->
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="text-xs font-serifEn text-pinecone tracking-widest">01</span>
+            <h3 data-i18n="term1Title" class="font-serifZh text-base sm:text-lg font-medium text-espresso">
+              定金与排单
+            </h3>
+          </div>
+          <p data-i18n="term1Body" class="text-xs sm:text-sm text-taupe leading-relaxed font-light pl-6">
+            定金为总金额的50%，下单时需支付总金额的10%作为排队费，开始制作前补齐剩余40%即可。制作开始后定金不予退还。相框款猫咪的制作工期约为2-4周，全身款工期约为6-9周。
+          </p>
+        </div>
+
+        <!-- 2. Photo Requirements -->
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="text-xs font-serifEn text-pinecone tracking-widest">02</span>
+            <h3 data-i18n="term2Title" class="font-serifZh text-base sm:text-lg font-medium text-espresso">
+              照片要求
+            </h3>
+          </div>
+          <p data-i18n="term2Body" class="text-xs sm:text-sm text-taupe leading-relaxed font-light pl-6">
+            相框款需提供猫咪清晰正脸照作为制作主图（若无可使用AI进行还原），另需侧视图及俯视图，能提供更多其它角度照片更佳。全身款需提供清晰正脸照及多视角全身照。
+          </p>
+        </div>
+
+        <!-- 3. Process & Revisions -->
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="text-xs font-serifEn text-pinecone tracking-widest">03</span>
+            <h3 data-i18n="term3Title" class="font-serifZh text-base sm:text-lg font-medium text-espresso">
+              制作与修改
+            </h3>
+          </div>
+          <p data-i18n="term3Body" class="text-xs sm:text-sm text-taupe leading-relaxed font-light pl-6">
+            如有特殊要求，须在制作前提出。制作中会按步骤确认眼珠、毛色等，经确认后不可再修改。成品完成后可支持小面积微调，不接受大面积修改。
+          </p>
+        </div>
+
+        <!-- 4. Framing & Shipping -->
+        <div class="p-6">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="text-xs font-serifEn text-pinecone tracking-widest">04</span>
+            <h3 data-i18n="term4Title" class="font-serifZh text-base sm:text-lg font-medium text-espresso">
+              相框与发货
+            </h3>
+          </div>
+          <p data-i18n="term4Body" class="text-xs sm:text-sm text-taupe leading-relaxed font-light pl-6">
+            相框款会赠送5寸方形实木相框一个（内径13cm），快递发顺丰（中国内陆包邮），确认制作完成后支付尾款，安排打包发货。
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="mb-8">
+      <div class="text-center mb-6">
+        <h2 data-i18n="contactHeading" class="font-serifZh text-xl sm:text-2xl font-medium text-espresso mb-2">
+          联系方式与预约
+        </h2>
+        <p data-i18n="contactSub" class="text-xs sm:text-sm text-taupe font-light">
+          点击下方卡片即可一键复制账号，欢迎私信咨询排单。
+        </p>
+      </div>
+
+      <!-- Contact Buttons Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        
+        <!-- Instagram -->
+        <button onclick="copyContact('@pinecat_felt', 'Instagram')" class="group w-full text-left bg-linen rounded-xl border border-borderWarm px-5 py-4 flex items-center justify-between hover:border-pinecone/50 hover:shadow-sm transition-all duration-200 active:scale-[0.99]">
+          <div class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-full bg-cream border border-borderWarm flex items-center justify-center text-pinecone group-hover:bg-pineconeLight transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+            </span>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-taupe">Instagram</p>
+              <p class="text-sm font-medium text-espresso">@pinecat_felt</p>
+            </div>
+          </div>
+          <span class="text-taupe/60 group-hover:text-pinecone transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- WeChat -->
+        <button onclick="copyContact('yangibot', 'WeChat / 微信')" class="group w-full text-left bg-linen rounded-xl border border-borderWarm px-5 py-4 flex items-center justify-between hover:border-pinecone/50 hover:shadow-sm transition-all duration-200 active:scale-[0.99]">
+          <div class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-full bg-cream border border-borderWarm flex items-center justify-center text-pinecone group-hover:bg-pineconeLight transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+            <div>
+              <p data-i18n="wechatLabel" class="text-[11px] uppercase tracking-wider text-taupe">微信 / WeChat</p>
+              <p class="text-sm font-medium text-espresso">yangibot</p>
+            </div>
+          </div>
+          <span class="text-taupe/60 group-hover:text-pinecone transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+          </span>
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="w-full border-t border-borderWarm/60 py-8 mt-auto">
+    <div class="max-w-2xl mx-auto px-5 text-center">
+      <p class="text-xs text-taupe/80 font-light tracking-wide">
+        © 2026 猫有松果 · Handcrafted Needle Felted Art
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification for Copy-to-Clipboard -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 bg-espresso text-cream px-5 py-2.5 rounded-full text-xs tracking-wide shadow-lg flex items-center gap-2">
+    <svg class="w-3.5 h-3.5 text-pinecone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastText">已复制</span>
+  </div>
+
+  <script>
+    // Bilingual Content Dictionary
+    const i18nData = {
+      zh: {
+        navBrand: '猫有松果',
+        eyebrow: 'HANDCRAFTED NEEDLE FELTED ART',
+        brandTitle: '猫有松果',
+        subtitle: '羊毛毡猫咪定制说明与报价',
+        pricingHeading: '植毛款猫咪定制价格区间',
+        card1Tag: '约 13cm',
+        card1Title: '胸像 · 相框款',
+        card1Desc: '含5寸方形实木相框（内径13cm），制作工期约 2-4 周。',
+        card2Tag: '约 25cm',
+        card2Title: '全身 · 立体款',
+        card2Desc: '立体全身还原，制作工期约 6-9 周。',
+        pricingNote: '根据制作复杂程度定价，具体价格需提供猫咪的清晰正脸照片后确认。',
+        pricingDisclaimer: '正式开放预定后价格可能会有调整，以最新价格为准。',
+        guideHeading: '定制须知',
+        term1Title: '定金与排单',
+        term1Body: '定金为总金额的50%，下单时需支付总金额的10%作为排队费，开始制作前补齐剩余40%即可。制作开始后定金不予退还。相框款猫咪的制作工期约为2-4周，全身款工期约为6-9周。',
+        term2Title: '照片要求',
+        term2Body: '相框款需提供猫咪清晰正脸照作为制作主图（若无可使用AI进行还原），另需侧视图及俯视图，能提供更多其它角度照片更佳。全身款需提供清晰正脸照及多视角全身照。',
+        term3Title: '制作与修改',
+        term3Body: '如有特殊要求，须在制作前提出。制作中会按步骤确认眼珠、毛色等，经确认后不可再修改。成品完成后可支持小面积微调，不接受大面积修改。',
+        term4Title: '相框与发货',
+        term4Body: '相框款会赠送5寸方形实木相框一个（内径13cm），快递发顺丰（中国内陆包邮），确认制作完成后支付尾款，安排打包发货。',
+        contactHeading: '联系方式与预约',
+        contactSub: '点击下方卡片即可一键复制账号，欢迎私信咨询排单。',
+        wechatLabel: '微信 / WeChat',
+        copiedMsg: (label) => `已复制 ${label} 账号`
+      },
+      en: {
+        navBrand: 'PineCat',
+        eyebrow: 'HANDCRAFTED NEEDLE FELTED ART',
+        brandTitle: 'PineCat',
+        subtitle: 'Custom Needle-Felted Cat Commission & Pricing',
+        pricingHeading: 'Commission Pricing',
+        card1Tag: '~13cm',
+        card1Title: 'Bust · Framed Edition',
+        card1Desc: 'Includes a 5-inch square solid wood frame (13cm inner diameter). Lead time ~2–4 weeks.',
+        card2Tag: '~25cm',
+        card2Title: 'Full Body · 3D Sculpture',
+        card2Desc: 'Full-body 3D felted sculpture capturing natural posture. Lead time ~6–9 weeks.',
+        pricingNote: 'Final pricing depends on the complexity of markings and details. Please provide a clear front-facing photo of your cat for a quote.',
+        pricingDisclaimer: 'Prices may be adjusted once commissions officially open; the latest listed price shall prevail.',
+        guideHeading: 'Commission Guide',
+        term1Title: 'Deposit & Lead Time',
+        term1Body: 'A 50% deposit of the total price is required: 10% as a booking/queue fee upon ordering, and the remaining 40% before crafting begins. Deposits are non-refundable once production starts. Lead time is approximately 2–4 weeks for framed busts and 6–9 weeks for full-body sculptures.',
+        term2Title: 'Photo Requirements',
+        term2Body: 'For framed busts, please provide a clear front-facing photo as the main reference (AI restoration is available if unavailable), plus side and top views (more angles are always helpful). For full-body sculptures, please provide a clear front-facing photo along with multi-angle full-body photos.',
+        term3Title: 'Process & Revisions',
+        term3Body: 'Any special requests must be mentioned before crafting begins. Progress confirmations will be sent step-by-step for eyes, fur colors, etc. Once confirmed, those details cannot be changed. After completion, minor touch-ups are supported, while major alterations are not accepted.',
+        term4Title: 'Framing & Shipping',
+        term4Body: 'Framed editions include a complimentary 5-inch square solid wood frame (13cm inner diameter). International shipping fees are covered by the buyer and must be paid in advance. The final balance is paid upon completion confirmation before packaging and dispatch.',
+        contactHeading: 'Contact & Booking',
+        contactSub: 'Tap any card below to copy the contact info and reach out for inquiries.',
+        wechatLabel: 'WeChat',
+        copiedMsg: (label) => `Copied ${label}`
+      }
+    };
+
+    let currentLang = 'zh';
+    let toastTimer = null;
+
+    // Language Switcher with smooth fade transition
+    function setLanguage(lang) {
+      if (lang === currentLang) return;
+      currentLang = lang;
+
+      const mainEl = document.querySelector('main');
+      const btnZh = document.getElementById('btn-zh');
+      const btnEn = document.getElementById('btn-en');
+      const navBrand = document.getElementById('navBrand');
+
+      // Update toggle pill active styles
+      if (lang === 'zh') {
+        btnZh.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition-all duration-200 bg-espresso text-cream';
+        btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition-all duration-200 text-taupe hover:text-espresso';
+        document.documentElement.lang = 'zh-CN';
+      } else {
+        btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition-all duration-200 bg-espresso text-cream';
+        btnZh.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition-all duration-200 text-taupe hover:text-espresso';
+        document.documentElement.lang = 'en';
+      }
+
+      // Fade out, update text, fade back in
+      mainEl.classList.add('switching');
+      setTimeout(() => {
+        const dict = i18nData[lang];
+        navBrand.textContent = dict.navBrand;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Subtle typography adjustment between ZH and EN
+        document.body.classList.toggle('font-sansEn', lang === 'en');
+        document.body.classList.toggle('font-sansZh', lang === 'zh');
+
+        mainEl.classList.remove('switching');
+      }, 220);
+    }
+
+    // One-click copy to clipboard (compatible with iFrame / mobile browsers)
+    function copyContact(text, label) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        showToast(i18nData[currentLang].copiedMsg(label));
+      } catch (err) {
+        showToast(text);
+      }
+    }
+
+    // Display subtle toast feedback
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
